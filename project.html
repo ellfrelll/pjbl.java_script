@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Info Pariwisata Bali</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background: #1a1a1a;
+        color: white;
+    }
+
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(8px);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    nav ul {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+        font-size: 18px;
+    }
+
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #4da6ff;
+    }
+
+    .search-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    nav input {
+        padding: 10px 20px;
+        width: 350px;
+        border-radius: 25px;
+        border: 2px solid #fff;
+        font-size: 17px;
+    }
+
+    nav button {
+        padding: 10px 20px;
+        background: #4da6ff;
+        border: none;
+        border-radius: 25px;
+        color: white;
+        cursor: pointer;
+        font-size: 17px;
+    }
+
+    nav button:hover {
+        background: #3a8ae0;
+    }
+
+    .hero {
+        padding: 80px 60px;
+    }
+    .hero h1 {
+        font-size: 55px;
+        font-weight: bold;
+    }
+    .hero h3 {
+        margin-bottom: 10px;
+        opacity: 0.8;
+    }
+    .hero p h3 {
+        margin-top: 30px; 
+        font-size: 18px; 
+        font-weight: normal; 
+    }
+
+    .destination {
+        padding: 40px 60px;
+        margin-top: 60px;
+    }
+
+    .kategori-list {
+        margin-top: 20px;
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .kategori-list button {
+        padding: 10px 20px;
+        background: #4da6ff;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .kategori-list button:hover {
+        background: #3a8ae0;
+    }
+
+    .card-container {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: #2a2a2a;
+        border-radius: 12px;
+        padding-bottom: 10px;
+        transition: 0.3s;
+    }
+    .card:hover {
+        transform: scale(1.03);
+    }
+
+    .card img {
+        width: 100%;
+        height: 160px;
+        object-fit: contain; 
+        background: #333; 
+        border-radius: 12px 12px 0 0;
+    }
+
+    .card h3 {
+        padding: 10px;
+        font-size: 20px;
+    }
+
+    .btn-detail, .btn-fav {
+        width: 85%;
+        margin: 7px auto;
+        padding: 8px;
+        display: block;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .btn-detail {
+        background: #4da6ff;
+    }
+
+    .btn-fav {
+        background: #ff4d4d;
+    }
+
+    #popup {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.8);
+        display: none;
+        justify-content: center;
+        align-items: center;
+    }
+    .popup-box {
+        background: #333;
+        width: 350px;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+    }
+    .popup-box img {
+        width: 100%;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+
+    .contact input, .contact textarea {
+        width: 300px;
+        padding: 10px;
+        margin: 5px 0;
+        background: #333;
+        border: 1px solid #555;
+        border-radius: 8px;
+        color: white;
+    }
+
+    .contact button {
+        padding: 10px 20px;
+        background: #4da6ff;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#kategori">Kategori</a></li>
+        <li><a href="#destination">Destination</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="search-container">
+        <input type="text" placeholder="Cari wisata..." id="search">
+        <button id="searchBtn">Cari</button>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <h3>~ Eksplorasi Bali</h3>
+    <h1>Eksplorasi Pesona Alam Bali</h1>
+    <p>
+    <h3>Mari jelajahi sisi alami Bali yang penuh kejutan dan keindahan.
+Setiap sudut pulau ini menyimpan panorama yang membuat siapa pun ingin terus melangkah
+ dari gunung yang berkabut, sawah yang hijau berundak, hingga 
+ pantai dengan air sebening kristal. Bali bukan hanya destinasi 
+ wisata ia adalah pengalaman yang
+ menghubungkan kita dengan alam, ketenangan, dan rasa kagum.</h3>
+ </p>
+</section>
+
+<section class="destination" id="kategori">
+    <h2>Kategori Wisata</h2>
+    <p style="opacity:0.8;margin-top:10px;">Pilih kategori untuk menemukan wisata sesuai minat Anda.</p>
+    <div class="kategori-list">
+        <button onclick="filterKategori('gunung')">Gunung</button>
+        <button onclick="filterKategori('sawah')">Sawah</button>
+        <button onclick="filterKategori('air terjun')">Air Terjun</button>
+        <button onclick="filterKategori('pantai')">Pantai</button>
+        <button onclick="filterKategori('semua')">Semua</button>
+    </div>
+</section>
+
+<section class="destination" id="destination">
+    <h2>Destination</h2>
+    <h3>Apa saja yang ada di Bali?</h3>
+    <p style="opacity:0.8; margin-top:10px;">
+        Bali dikenal bukan hanya karena budaya dan pantainya, tetapi
+         juga karena wisata alamnya yang sangat beragam
+         , mulai dari gunung, danau, sawah, hutan, sampai air terjun yang indah.
+         Berikut penjelasan berbagai jenis wisata alam di Bali:
+    </p>
+
+    <div class="card-container" id="listWisata"></div>
+</section>
+
+<section class="destination">
+    <h2>Tempat Wisata Favorite Saya</h2>
+    <div id="favList"></div>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Kontak (Kritik & Saran)</h2>
+    <input id="nama" type="text" placeholder="Nama">
+    <br>
+    <input id="email" type="email" placeholder="Email">
+    <br>
+    <textarea id="pesan" rows="4" placeholder="Pesan atau Saran"></textarea>
+    <br>
+    <button onclick="kirimSaran()">Kirim</button>
+</section>
+
+<div id="popup">
+    <div class="popup-box">
+        <h2 id="detailTitle"></h2>
+        <img id="detailImg">
+        <p id="detailDesc"></p>
+        <button onclick="tutupPopup()" style="margin-top:10px;background:#ff4d4d;">Tutup</button>
+    </div>
+</div>
+
+<script>
+
+    const wisata = [
+        { nama: "Pantai Melasti", kategori: "pantai", gambar: "Melasti Beach - Bali.jpg", desc: "Pantai Melasti adalah salah satu pantai terindah di Bali yang terletak di Ungasan, bagian selatan Pulau Bali." },
+        { nama: "Gunung Batur", kategori: "gunung", gambar: "Gunung Batur, Bali, indonesia.jpeg", desc: "Gunung Batur adalah salah satu gunung berapi paling terkenal di Bali yang berada di kawasan Kintamani, Bangli." },
+        { nama: "Tegalalang", kategori: "sawah", gambar: "Breathtaking Bali Nature Free Photo.jpeg", desc: "Tegalalang adalah kawasan terkenal di Ubud yang populer dengan Tegalalang Rice Terrace, yaitu terasering sawah hijau yang tersusun rapi di lereng bukit." },
+        { nama: "Air Terjun Gitgit", kategori: "air terjun", gambar: "Air Terjun Gitgit Buleleng Bali Tourism.jpeg", desc: "Air Terjun Gitgit adalah salah satu air terjun paling terkenal dan mudah diakses di Bali, terletak di kawasan Singaraja, Buleleng." },
+        { nama: "Nusa Penida", kategori: "pantai", gambar: "Nusa Penida .jpg", desc: "Pulau dengan pantai eksotis dan tebing indah." }
+    ];
+
+    const listContainer = document.getElementById("listWisata");
+
+    function tampilkanWisata(data) {
+        listContainer.innerHTML = "";
+
+        if (data.length === 0) {
+            listContainer.innerHTML = "<p style='color:white;'>Wisata tidak ditemukan...</p>";
+            return;
+        }
+
+        data.forEach((w, i) => {
+            listContainer.innerHTML += `
+                <div class="card">
+                    <img src="${w.gambar}" alt="${w.nama}">
+                    <h3>${w.nama}</h3>
+                    <button class="btn-detail" onclick="lihatDetail(${i})">Detail</button>
+                    <button class="btn-fav" onclick="tambahFav(${i})">Tambah ke Favorite</button>
+                </div>
+            `;
+        });
+    }
+
+    tampilkanWisata(wisata);
+
+    function cariWisata() {
+        const keyword = document.getElementById("search").value.toLowerCase();
+        const hasil = wisata.filter(w =>
+            w.nama.toLowerCase().includes(keyword) ||
+            w.kategori.toLowerCase().includes(keyword)
+        );
+        tampilkanWisata(hasil);
+    }
+    document.getElementById("search").addEventListener("keyup", cariWisata);
+
+    document.getElementById("searchBtn").addEventListener("click", cariWisata);
+
+    function filterKategori(kat) {
+        if (kat === 'semua') {
+            tampilkanWisata(wisata);
+        } else {
+            const hasil = wisata.filter(w => w.kategori.toLowerCase() === kat.toLowerCase());
+            tampilkanWisata(hasil);
+        }
+        document.getElementById("destination").scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function lihatDetail(i) {
+        document.getElementById("detailTitle").innerText = wisata[i].nama;
+        document.getElementById("detailImg").src = wisata[i].gambar;
+        document.getElementById("detailDesc").innerText = wisata[i].desc;
+        document.getElementById("popup").style.display = "flex";
+    }
+    function tutupPopup() {
+        document.getElementById("popup").style.display = "none";
+    }
+
+    function tambahFav(i) {
+        let fav = JSON.parse(localStorage.getItem("favorite")) || [];
+        const sudahAda = fav.find(f => f.nama === wisata[i].nama);
+        if (!sudahAda) {
+            fav.push(wisata[i]);
+            localStorage.setItem("favorite", JSON.stringify(fav));
+            tampilFav();
+            alert(`${wisata[i].nama} ditambahkan ke favorite!`);
+        } else {
+            alert(`${wisata[i].nama} sudah ada di favorite.`);
+        }
+    }
+
+    function tampilFav() {
+        let fav = JSON.parse(localStorage.getItem("favorite")) || [];
+        let favDiv = document.getElementById("favList");
+        favDiv.innerHTML = "";
+        if (fav.length === 0) {
+            favDiv.innerHTML = "<p style='color:white;'>Belum ada favorite.</p>";
+        } else {
+            fav.forEach(f => {
+                favDiv.innerHTML += `<p>❤️ ${f.nama}</p>`;
+            });
+        }
+    }
+    tampilFav(); 
+
+    function kirimSaran() {
+        sessionStorage.setItem("nama", document.getElementById("nama").value);
+        sessionStorage.setItem("email", document.getElementById("email").value);
+        sessionStorage.setItem("pesan", document.getElementById("pesan").value);
+        alert("Terima kasih atas saran Anda!");
+    }
+</script>
+
+</body>
+</html>
